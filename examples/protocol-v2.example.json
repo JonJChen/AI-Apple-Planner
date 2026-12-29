@@ -1,0 +1,8 @@
+{
+  "schema_version": 2,
+  "updated_at": "2030-04-10 08:00",
+  "calendar_events": [{"id":"ap-cal-demo01","rev":"9a7c0a","id_tag":"[gg-id:ap-cal-demo01]","ver_tag":"[gg-ver:ap-cal-demo01:9a7c0a]","title":"虚构：园艺课程","start":"2030-04-10 09:00","end":"2030-04-10 10:00","calendar":"Planner Calendar","notes":"仅协议样本 [gg-id:ap-cal-demo01] [gg-ver:ap-cal-demo01:9a7c0a]","source":"ap"}],
+  "reminders": [{"id":"ap-rem-demo01","rev":"7c41cb","id_tag":"[gg-id:ap-rem-demo01]","ver_tag":"[gg-ver:ap-rem-demo01:7c41cb]","title":"虚构：带水壶","due":"2030-04-10 08:30","list":"Planner Reminders","notes":"仅协议样本 [gg-id:ap-rem-demo01] [gg-ver:ap-rem-demo01:7c41cb]","source":"ap"}],
+  "deleted_calendar_events": [{"id":"ap-cal-old01","id_tag":"[gg-id:ap-cal-old01]","calendar":"Planner Calendar","deleted_at":"2030-04-10 08:00","source":"ap"}],
+  "deleted_reminders": []
+}

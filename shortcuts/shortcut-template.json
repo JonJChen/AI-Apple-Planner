@@ -1,0 +1,21 @@
+{
+  "template_name": "AI Apple Planner Sync (Template Source)",
+  "template_version": 1,
+  "artifact_status": "source_manifest_not_importable",
+  "purpose": "Mac 用户据此制作原生快捷指令；不含个人绑定、VPN 动作或固定日历 UUID。",
+  "configurable": {"gist_download_url": "在本机填入自己的 Gist raw URL", "calendar_name": "Planner Calendar", "reminder_list": "Planner Reminders", "source_prefix": "ap"},
+  "request": {"method": "GET", "headers": {"Cache-Control": "no-cache, no-store", "Pragma": "no-cache"}, "cache_buster_query": "t=<当前时间戳>"},
+  "protocol": {"schema_version": 2, "file_name": "ai-apple-planner.json", "identity_marker": "[gg-id:<id>]", "version_marker": "[gg-ver:<id>:<rev>]", "tombstone_arrays": ["deleted_calendar_events", "deleted_reminders"]},
+  "actions": [
+    {"step": 1, "action": "Get Contents of URL", "input": "configured raw Gist URL + cache buster", "on_error": "Stop; do not delete anything"},
+    {"step": 2, "action": "Get Dictionary from Input", "validate": "schema_version is 2 and required arrays exist"},
+    {"step": 3, "action": "Find Calendar Events", "scope": "configured calendar only", "match": "notes contains exact id_tag"},
+    {"step": 4, "action": "Calendar upsert", "rule": "same id and ver_tag means skip; changed ver_tag means update or delete/recreate with same id marker"},
+    {"step": 5, "action": "Calendar tombstones", "scope": "configured calendar only", "match": "exact id_tag from deleted_calendar_events"},
+    {"step": 6, "action": "Find Reminders", "scope": "configured list only", "match": "notes contains exact id_tag"},
+    {"step": 7, "action": "Reminder upsert", "rule": "same id and ver_tag means skip; changed ver_tag means update matching reminder"},
+    {"step": 8, "action": "Reminder tombstones", "scope": "configured list only", "match": "exact id_tag from deleted_reminders"},
+    {"step": 9, "action": "Show Result", "rule": "report counts only; no content logging"}
+  ],
+  "safety": ["Never delete an item without exact planner id marker", "On JSON or permission error, stop before writes", "Do not request broad calendar or reminder deletion permission"]
+}
