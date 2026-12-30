@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero-banner-en.svg" alt="AI Apple Planner: Tell your AI your plans and sync to Apple Calendar and Reminders" width="100%" />
+<img src="assets/hero-banner-en.svg" alt="AI Apple Planner: Share your goals with AI, plan your full day or week, and auto-sync to iPhone Calendar and Reminders" width="100%" />
 
 <p>
   <a href="README.md">简体中文</a> / <strong>English</strong>
@@ -18,17 +18,17 @@
 
 # AI Apple Planner
 
-> **Tell your AI your plans in plain English, and sync them straight to Apple Calendar and Reminders on your iPhone.**  
-> **You don't need to know GitHub Gist or Python**—it's free, open source, never asks for your Apple ID password, and your AI assistant can handle the computer setup for you.
+> **Share your goals, routine, and constraints with your AI—let it plan your full day or week and auto-sync straight to Apple Calendar and Reminders on your iPhone.**  
+> **You don't need to know GitHub Gist or Python**—it's free, open source, never asks for your Apple ID password, and your AI assistant can handle the computer setup for you. Built for the author's own iPhone setup; **currently iPhone-only, with Android support not yet developed**.
 
 ---
 
 ## What Does It Do?
 
-- **Stop copying plans by hand**: Finish chatting with your AI and send your schedule straight to your iPhone.
-- **Calendar & Reminders together**: Add, reschedule, or delete both events and reminders in Apple's built-in apps.
-- **No duplicates, ever**: Running sync again automatically skips items you already added.
-- **Safe and isolated**: Never asks for your Apple ID password and only writes to the dedicated lists you create—your everyday lists stay untouched.
+- **Let AI plan your full day or week—not just jot down single notes**: Chat through your goals, routine, and constraints, let AI build a full schedule and reminders, and sync them straight to your iPhone.
+- **Calendar & Reminders updated together**: Add full-week plans, reschedule on the fly, or delete canceled items across Apple's built-in apps.
+- **Timed auto-sync with no duplicates**: Run it on a schedule via Apple Shortcuts; items already added are automatically skipped.
+- **No Apple password, dedicated lists only**: Never asks for your Apple ID password and only writes to the dedicated lists you create—your everyday lists stay untouched.
 
 ---
 
@@ -38,7 +38,7 @@
   <img src="assets/architecture-en.svg" alt="How AI Apple Planner Works in Three Simple Steps" width="100%" />
 </p>
 
-**You don't need to understand Gist or Python**—think of a GitHub Gist as a **free private cloud note that only you can edit**: your AI writes your plans to that note, and Apple's built-in Shortcuts app copies them into your Calendar and Reminders.
+**You don't need to understand Gist or Python**—think of a GitHub Gist as a **free private cloud note that only you can edit**: once you and your AI plan your day or week, your AI writes the schedule to that note, and Apple's built-in Shortcuts app automatically syncs it into your Calendar and Reminders.
 
 ---
 
@@ -46,8 +46,8 @@
 
 ### Daily Use (Just 2 Steps)
 
-1. **Talk to your AI naturally**, e.g. *"Add a weekly sync to my calendar tomorrow at 2 PM, remind me 30 minutes before, and sync it."*
-2. **Tap "AI Apple Planner Sync" on your iPhone** (or set a daily timer in Apple **Shortcuts → Automation** so it runs hands-free).
+1. **Chat through your goals and constraints with your AI**, e.g. *"Plan my full week of deep work, workouts, and evening reminders around my routine, then sync it."*
+2. **Let your iPhone auto-sync on a schedule (recommended)**: Set up a timed automation for "AI Apple Planner Sync" in Apple **Shortcuts → Automation** so plans land hands-free—or tap the shortcut anytime for an instant refresh.
 
 ### First-Time Setup (One-Time, ~3 Minutes)
 
@@ -60,7 +60,7 @@ Please read docs/CLI_GUIDE.en.md in this repo and walk me through the one-time s
 1. Check my setup and create my private cloud note (Secret Gist);
 2. Add one test calendar event and one test reminder, then sync them;
 3. Give me the final link to paste into my iPhone Shortcut and help me verify it works.
-From now on, whenever I ask in plain language to add, move, or delete plans, follow that guide.
+From now on, whenever I share my goals and ask you to plan my full day or week and sync it, follow that guide.
 ```
 
 > Comfortable with the terminal and prefer manual setup? Jump straight to the [Full Install & Command Guide](docs/CLI_GUIDE.en.md).
@@ -73,12 +73,13 @@ From now on, whenever I ask in plain language to add, move, or delete plans, fol
    - Box 2: Your dedicated Calendar name (e.g. `Planner Calendar`)
    - Box 3: Your dedicated Reminders list name (e.g. `Planner Reminders`)
    - Box 4: Keep the default `ap` and tap Next
-3. Tap to run the shortcut, then check Calendar and Reminders to see your first test items appear!
+3. Tap to run the shortcut and check Calendar and Reminders for your test items—then enable a daily schedule in **Shortcuts → Automation**!
 
 ---
 
 ## Good to Know
 
+- **Platform scope**: Currently built for iPhone (Apple Calendar & Reminders); Android support is not yet developed.
 - **Keep secrets out of your cloud note**: A Secret Gist isn't searchable, but anyone who has the link can view it—only put ordinary schedules there, never passwords or private data.
 - **Dedicated lists only**: The shortcut only touches the dedicated Calendar and Reminders list you set up, and asks for confirmation before deleting anything.
 - **Honest verification status**: Core add, duplicate-skip, reschedule, and delete flows have been verified on real iPhone hardware using the isolated test build; the public generic shortcut has passed offline and Mac native checks—we recommend trying it first with fresh dedicated test lists.
