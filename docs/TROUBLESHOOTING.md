@@ -61,7 +61,8 @@
 ## 6. 安全边界与当前验证状态
 
 - **Secret Gist 安全边界**：Secret Gist 不会被公开索引，但**任何拿到 URL 的人都能读取内容**。不要在标题或备注中存放敏感个人资料、密码、财务或机密信息；`AI_APPLE_PLANNER_GIST_ID` 与 GitHub 凭证仅通过环境变量或 `gh` CLI 管理，不要写入仓库配置文件。
+- **适用平台与 iOS 版本边界**：当前仅支持 **iPhone（Apple 原生日历与提醒事项）**，**安卓端尚待开发**。实机验证环境为 **iOS 27.2**，其他较新 iOS 版本未逐一验证（理论上支持 Apple「快捷指令」的较新 iOS 版本具备同类原生动作，仍建议先在专用测试列表中试跑）。
 - **当前验证范围**：
-  - 独立试装版已在 iPhone 真机上完成新增、重复运行防重、跨日改期与定向删除的实测；
+  - 独立试装版已在 **iOS 27.2** iPhone 真机上完成新增、重复运行防重、跨日改期与定向删除的实测；
   - 公开通用签名版（`mac/AI Apple Planner Sync.shortcut`）已完成离线回归与 Mac 原生组件校验，**尚未单独完成完整的 iPhone 全流程实跑**；
   - 签名文件 SHA-256 摘要与详细核验记录见 [mac/AI-Apple-Planner-RC5-Validation.md](../mac/AI-Apple-Planner-RC5-Validation.md)。

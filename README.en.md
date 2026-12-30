@@ -19,7 +19,7 @@
 # AI Apple Planner
 
 > **Share your goals, routine, and constraints with your AI—let it plan your full day or week and auto-sync straight to Apple Calendar and Reminders on your iPhone.**  
-> **You don't need to know GitHub Gist or Python**—it's free, open source, never asks for your Apple ID password, and your AI assistant can handle the computer setup for you. Built for the author's own iPhone setup; **currently iPhone-only, with Android support not yet developed**.
+> **You don't need to know GitHub Gist or Python**—it's free, open source, never asks for your Apple ID password, and your AI assistant can handle the computer setup for you. Built for the author's own iPhone setup; **currently iPhone-only (tested on iOS 27.2; other recent iOS versions have not been individually verified), with Android support not yet developed**.
 
 ---
 
@@ -79,10 +79,10 @@ From now on, whenever I share my goals and ask you to plan my full day or week a
 
 ## Good to Know
 
-- **Platform scope**: Currently built for iPhone (Apple Calendar & Reminders); Android support is not yet developed.
+- **Platform scope**: Currently iPhone-only (Apple Calendar & Reminders), tested on **iOS 27.2** (other recent iOS versions with Apple Shortcuts have not been individually verified); Android support is not yet developed.
 - **Keep secrets out of your cloud note**: A Secret Gist isn't searchable, but anyone who has the link can view it—only put ordinary schedules there, never passwords or private data.
 - **Dedicated lists only**: The shortcut only touches the dedicated Calendar and Reminders list you set up, and asks for confirmation before deleting anything.
-- **Honest verification status**: Core add, duplicate-skip, reschedule, and delete flows have been verified on real iPhone hardware using the isolated test build; the public generic shortcut has passed offline and Mac native checks—we recommend trying it first with fresh dedicated test lists.
+- **Honest verification status**: Core add, duplicate-skip, reschedule, and delete flows have been verified on real **iOS 27.2** iPhone hardware using the isolated test build; the public generic shortcut has passed offline and Mac native checks—we recommend trying it first with fresh dedicated test lists.
 
 ---
 

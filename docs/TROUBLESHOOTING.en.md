@@ -61,7 +61,8 @@ When importing `AI Apple Planner Sync.shortcut`, keep the shortcut name as `AI A
 ## 6. Security Boundaries and Verification Scope
 
 - **Secret Gist visibility**: Secret Gists are hidden from public search, but **anyone who has the URL can read them**. Never place private personal data, credentials, or confidential information in your queue. Keep `AI_APPLE_PLANNER_GIST_ID` and GitHub credentials in environment variables or `gh` CLI—never commit them to config files.
+- **Platform & iOS version scope**: Currently **iPhone-only** (Apple Calendar & Reminders); **Android support is not yet developed**. Real-device verification was performed on **iOS 27.2**; other recent iOS versions with Apple Shortcuts have not been individually verified, so please test with fresh dedicated test lists first.
 - **Current verification scope**:
-  - The isolated test build has been verified on real iPhone hardware for adding, rerun deduplication, cross-day rescheduling, and targeted deletion.
+  - The isolated test build has been verified on real **iOS 27.2** iPhone hardware for adding, rerun deduplication, cross-day rescheduling, and targeted deletion.
   - The public generic signed build (`mac/AI Apple Planner Sync.shortcut`) has completed offline regression and Mac native component verification, and **has not yet undergone a separate full end-to-end iPhone run**.
   - For SHA-256 digests and detailed validation records, see [mac/AI-Apple-Planner-RC5-Validation.md](../mac/AI-Apple-Planner-RC5-Validation.md).
