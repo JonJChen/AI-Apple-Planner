@@ -1,23 +1,96 @@
-# CLI Guide
+# Full Install & CLI Guide
 
 [简体中文](CLI_GUIDE.md) · [Back to English Homepage](../README.en.md) · [Troubleshooting & Boundaries](TROUBLESHOOTING.en.md)
 
-The `AI Apple Planner` CLI runs on the **Python 3.10+ standard library** with zero third-party dependencies. Run all commands from the repository root via `python -m planner.cli <subcommand>`. Every command requires an explicit queue path and never scans or mutates unrelated JSON files.
+The `AI Apple Planner` CLI runs on the **Python 3.10+ standard library** with zero third-party dependencies (no `pip install` needed). Run all commands from the repository root via `python -m planner.cli <subcommand>`. Every command requires an explicit queue path and never scans or mutates unrelated JSON files.
 
 ---
 
-## 1. Managing Events and Reminders
+## 0. Complete First-Time Setup (Manual or AI-Assisted)
+
+Prerequisites: **Python 3.10+** and an authenticated [GitHub CLI (`gh`)](https://cli.github.com/) (or a `GH_TOKEN` / `GITHUB_TOKEN` environment variable).
+
+### Step 1: Generate a Starter Queue & Create a Secret Gist
+
+```powershell
+# 1. Create a valid starter queue locally (works on PowerShell, macOS, and Linux)
+python -m planner.cli demo --out ai-apple-planner.json
+
+# 2. Create a Secret Gist (omitting --public keeps it secret)
+gh gist create ai-apple-planner.json -d "AI Apple Planner queue"
+```
+
+Copy the `<GIST_ID>` from the end of the returned Gist URL.
+
+### Step 2: Set `AI_APPLE_PLANNER_GIST_ID`
+
+```powershell
+# Windows PowerShell (current session; use [Environment]::SetEnvironmentVariable to persist)
+$env:AI_APPLE_PLANNER_GIST_ID = "<YOUR_GIST_ID>"
+
+# macOS / Linux (current session; add to ~/.zshrc or ~/.bashrc to persist)
+export AI_APPLE_PLANNER_GIST_ID="<YOUR_GIST_ID>"
+```
+
+### Step 3: Build the Stable Raw URL Without a Commit Hash (For iPhone Shortcut)
+
+```text
+https://gist.githubusercontent.com/<YOUR_GITHUB_USERNAME>/<YOUR_GIST_ID>/raw/ai-apple-planner.json
+```
+
+> **Important**: Never include a 40-character `/raw/<commit-hash>/` segment, or the iPhone shortcut will stay pinned to an old revision forever.
+
+### Step 4: Write & Publish Your First Test Items
+
+```powershell
+python -m planner.cli add-event --queue ai-apple-planner.json --title "Weekly Sync" --start "2027-01-15 14:00" --end "2027-01-15 15:00"
+python -m planner.cli add-reminder --queue ai-apple-planner.json --title "Review agenda" --due "2027-01-15 13:30"
+python -m planner.cli publish-gist ai-apple-planner.json
+```
+
+Then give the user the stable raw URL above so they can paste it into the iPhone shortcut along with their dedicated Calendar name, dedicated Reminders list name, and default `ap`.
+
+---
+
+## 1. Detailed CLI Instructions for AI Assistants
+
+When you (the AI assistant) manage Apple Calendar and Reminders on the user's behalf, follow these exact conventions:
+
+- **Queue file**: Use the user's local `ai-apple-planner.json` (with `AI_APPLE_PLANNER_GIST_ID` pointing to their Secret Gist).
+- **Timestamp format**: Every `--start`, `--end`, and `--due` value must be local naive `YYYY-MM-DD HH:MM` (e.g. `2027-01-15 14:00`).
+- **Custom container names**: If the user chose custom Apple Calendar or Reminders list names, always pass `--calendar "<name>"` or `--list "<name>"` (defaults are `Planner Calendar` and `Planner Reminders`).
+- **ID handling**: Omit `--id` when adding items (IDs are auto-generated). For rescheduling or deleting, inspect the queue JSON first to get the exact `id`.
+- **Publishing**: Only run `publish-gist` after queue edits are complete and verified.
+
+```powershell
+# Add event (--end defaults to +60 min if omitted)
+python -m planner.cli add-event --queue ai-apple-planner.json --title "<title>" --start "YYYY-MM-DD HH:MM" --end "YYYY-MM-DD HH:MM" [--notes "<notes>"] [--calendar "<calendar name>"]
+
+# Add reminder
+python -m planner.cli add-reminder --queue ai-apple-planner.json --title "<title>" --due "YYYY-MM-DD HH:MM" [--notes "<notes>"] [--list "<list name>"]
+
+# Reschedule event (preserves original ID)
+python -m planner.cli reschedule-event --queue ai-apple-planner.json --id "<ID>" --start "YYYY-MM-DD HH:MM" --end "YYYY-MM-DD HH:MM"
+
+# Reschedule reminder (preserves original ID)
+python -m planner.cli reschedule-reminder --queue ai-apple-planner.json --id "<ID>" --due "YYYY-MM-DD HH:MM"
+
+# Targeted delete (writes tombstone; --kind is calendar or reminder)
+python -m planner.cli remove --queue ai-apple-planner.json --kind calendar --id "<ID>"
+python -m planner.cli remove --queue ai-apple-planner.json --kind reminder --id "<ID>"
+
+# Publish to Secret Gist
+python -m planner.cli publish-gist ai-apple-planner.json
+```
+
+---
+
+## 2. Subcommand Reference
 
 ### Add a Calendar Event (`add-event`)
 
 ```bash
-python -m planner.cli add-event \
-  --queue planner-queue.json \
-  --title "Weekly Sync" \
-  --start "2027-01-15 14:00" \
-  --end "2027-01-15 15:00" \
-  --notes "Bring review slides" \
-  --calendar "Planner Calendar"
+python -m planner.cli add-event --queue planner-queue.json --title "Weekly Sync" --start "2027-01-15 14:00" --end "2027-01-15 15:00" --notes "Bring review slides" --calendar "Planner Calendar"
 ```
 
 | Flag | Required | Default | Description |
@@ -34,12 +107,7 @@ python -m planner.cli add-event \
 ### Add a Reminder (`add-reminder`)
 
 ```bash
-python -m planner.cli add-reminder \
-  --queue planner-queue.json \
-  --title "Review agenda" \
-  --due "2027-01-15 13:30" \
-  --notes "Check projector" \
-  --list "Planner Reminders"
+python -m planner.cli add-reminder --queue planner-queue.json --title "Review agenda" --due "2027-01-15 13:30" --notes "Check projector" --list "Planner Reminders"
 ```
 
 | Flag | Required | Default | Description |
@@ -58,17 +126,10 @@ Rescheduling **preserves the original ID** and recomputes `rev` and `ver_tag` so
 
 ```bash
 # Reschedule event (--end is optional; defaults to +60 min)
-python -m planner.cli reschedule-event \
-  --queue planner-queue.json \
-  --id ap-cal-demo01 \
-  --start "2027-01-16 14:00" \
-  --end "2027-01-16 15:00"
+python -m planner.cli reschedule-event --queue planner-queue.json --id ap-cal-demo01 --start "2027-01-16 14:00" --end "2027-01-16 15:00"
 
 # Reschedule reminder
-python -m planner.cli reschedule-reminder \
-  --queue planner-queue.json \
-  --id ap-rem-demo01 \
-  --due "2027-01-16 13:30"
+python -m planner.cli reschedule-reminder --queue planner-queue.json --id ap-rem-demo01 --due "2027-01-16 13:30"
 ```
 
 ### Targeted Delete (`remove`)
@@ -85,7 +146,7 @@ python -m planner.cli remove --queue planner-queue.json --kind reminder --id ap-
 
 ---
 
-## 2. Gist Transport Commands (Explicit Network I/O)
+## 3. Gist Transport Commands (Explicit Network I/O)
 
 Only `fetch-gist` and `publish-gist` perform network requests. Offline workflows never invoke them.
 
@@ -111,7 +172,7 @@ python -m planner.cli publish-gist ai-apple-planner.json
 
 ---
 
-## 3. Offline Simulation and Unit Tests
+## 4. Offline Simulation and Unit Tests
 
 ### Demo, Validate, and Simulate
 
@@ -141,7 +202,7 @@ Tests cover adds, idempotent reruns, cross-day rescheduling, both tombstone dele
 
 ---
 
-## 4. Schema v2 Summary
+## 5. Schema v2 Summary
 
 See [examples/protocol-v2.example.json](../examples/protocol-v2.example.json) for a complete sample. Top-level fields:
 

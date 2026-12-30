@@ -1,23 +1,96 @@
-# CLI 命令手册
+# 完整安装与 CLI 命令手册
 
 [English](CLI_GUIDE.en.md) · [返回中文主页](../README.md) · [排错与边界指南](TROUBLESHOOTING.md)
 
-`AI Apple Planner` 的命令行工具完全基于 **Python 3.10+ 标准库**，零第三方依赖。所有命令在仓库根目录通过 `python -m planner.cli <子命令>` 执行，且均要求显式传入队列文件路径，不会自动扫描或覆盖其他 JSON 文件。
+`AI Apple Planner` 的命令行工具完全基于 **Python 3.10+ 标准库**，零第三方依赖（无需 `pip install`）。所有命令在仓库根目录通过 `python -m planner.cli <子命令>` 执行，且均要求显式传入队列文件路径，不会自动扫描或覆盖其他 JSON 文件。
 
 ---
 
-## 1. 日程与提醒管理
+## 0. 完整首次配置步骤（手动 / AI 助手照此执行）
+
+前置要求：**Python 3.10+**、已登录的 [GitHub CLI (`gh`)](https://cli.github.com/)（或已配置 `GH_TOKEN` / `GITHUB_TOKEN` 环境变量）。
+
+### 第 1 步：生成初始队列并创建私有（Secret）Gist
+
+```powershell
+# 1. 在本地生成合法的初始队列文件（PowerShell / macOS / Linux 通用）
+python -m planner.cli demo --out ai-apple-planner.json
+
+# 2. 创建私有 Gist（不加 --public 默认即为 Secret Gist）
+gh gist create ai-apple-planner.json -d "AI Apple Planner queue"
+```
+
+创建完成后，从返回的 Gist URL 末尾提取 `<GIST_ID>`。
+
+### 第 2 步：配置环境变量 `AI_APPLE_PLANNER_GIST_ID`
+
+```powershell
+# Windows PowerShell（当前会话；如需持久生效可用 [Environment]::SetEnvironmentVariable）
+$env:AI_APPLE_PLANNER_GIST_ID = "<你的 GIST_ID>"
+
+# macOS / Linux（当前会话；如需持久生效可写入 ~/.zshrc 或 ~/.bashrc）
+export AI_APPLE_PLANNER_GIST_ID="<你的 GIST_ID>"
+```
+
+### 第 3 步：拼出不含 commit hash 的固定 raw 直链（发给用户填入 iPhone 快捷指令）
+
+```text
+https://gist.githubusercontent.com/<你的GitHub用户名>/<你的GIST_ID>/raw/ai-apple-planner.json
+```
+
+> **关键提醒**：绝对不要包含 `/raw/<40位commit hash>/` 这一段，否则 iPhone 快捷指令永远只会拉取旧版本。
+
+### 第 4 步：写入首条测试日程与提醒并同步
+
+```powershell
+python -m planner.cli add-event --queue ai-apple-planner.json --title "项目周会" --start "2027-01-15 14:00" --end "2027-01-15 15:00"
+python -m planner.cli add-reminder --queue ai-apple-planner.json --title "会前确认议程" --due "2027-01-15 13:30"
+python -m planner.cli publish-gist ai-apple-planner.json
+```
+
+完成后，提示用户在 iPhone 快捷指令中填入上述固定 raw 直链、专用日历名、专用提醒列表名与默认 `ap`，运行快捷指令即可看到测试条目。
+
+---
+
+## 1. 给 AI 助手的详细 CLI 调用规范
+
+当你（AI 助手）替用户管理 Apple 日历与提醒事项时，请严格遵循以下规则：
+
+- **队列文件**：默认使用用户本地的 `ai-apple-planner.json`（环境变量 `AI_APPLE_PLANNER_GIST_ID` 需指向目标 Secret Gist）。
+- **时间格式**：所有 `--start`、`--end`、`--due` 必须使用本地无时区格式 `YYYY-MM-DD HH:MM`（例如 `2027-01-15 14:00`）。
+- **自定义容器名**：若用户使用了非默认的 Apple 日历名或提醒列表名，务必显式传入 `--calendar "<日历名>"` 或 `--list "<提醒列表名>"`（默认值分别为 `Planner Calendar` 和 `Planner Reminders`）。
+- **ID 管理**：新增时无需手填 `--id`，工具会自动生成全局唯一 ID；改期与删除时，先读取队列 JSON 确认目标 `id` 再操作。
+- **发布时机**：仅在队列修改完成并核对无误后，再执行 `publish-gist`。
+
+```powershell
+# 新增日程（--end 省略时默认 +60 分钟）
+python -m planner.cli add-event --queue ai-apple-planner.json --title "<标题>" --start "YYYY-MM-DD HH:MM" --end "YYYY-MM-DD HH:MM" [--notes "<备注>"] [--calendar "<专用日历名>"]
+
+# 新增提醒
+python -m planner.cli add-reminder --queue ai-apple-planner.json --title "<标题>" --due "YYYY-MM-DD HH:MM" [--notes "<备注>"] [--list "<专用提醒列表名>"]
+
+# 日程改期（保留原 ID）
+python -m planner.cli reschedule-event --queue ai-apple-planner.json --id "<ID>" --start "YYYY-MM-DD HH:MM" --end "YYYY-MM-DD HH:MM"
+
+# 提醒改期（保留原 ID）
+python -m planner.cli reschedule-reminder --queue ai-apple-planner.json --id "<ID>" --due "YYYY-MM-DD HH:MM"
+
+# 定向删除（写入墓碑标记，--kind 取 calendar 或 reminder）
+python -m planner.cli remove --queue ai-apple-planner.json --kind calendar --id "<ID>"
+python -m planner.cli remove --queue ai-apple-planner.json --kind reminder --id "<ID>"
+
+# 推送到私有 Gist
+python -m planner.cli publish-gist ai-apple-planner.json
+```
+
+---
+
+## 2. 日程与提醒子命令参数详解
 
 ### 新增日程（`add-event`）
 
 ```powershell
-python -m planner.cli add-event \
-  --queue planner-queue.json \
-  --title "项目周会" \
-  --start "2027-01-15 14:00" \
-  --end "2027-01-15 15:00" \
-  --notes "带评审材料" \
-  --calendar "Planner Calendar"
+python -m planner.cli add-event --queue planner-queue.json --title "项目周会" --start "2027-01-15 14:00" --end "2027-01-15 15:00" --notes "带评审材料" --calendar "Planner Calendar"
 ```
 
 | 参数 | 必填 | 默认值 | 说明 |
@@ -34,12 +107,7 @@ python -m planner.cli add-event \
 ### 新增提醒（`add-reminder`）
 
 ```powershell
-python -m planner.cli add-reminder \
-  --queue planner-queue.json \
-  --title "会前确认议程" \
-  --due "2027-01-15 13:30" \
-  --notes "检查投影仪" \
-  --list "Planner Reminders"
+python -m planner.cli add-reminder --queue planner-queue.json --title "会前确认议程" --due "2027-01-15 13:30" --notes "检查投影仪" --list "Planner Reminders"
 ```
 
 | 参数 | 必填 | 默认值 | 说明 |
@@ -58,17 +126,10 @@ python -m planner.cli add-reminder \
 
 ```powershell
 # 日程改期（--end 可选，省略时默认 +60 分钟）
-python -m planner.cli reschedule-event \
-  --queue planner-queue.json \
-  --id ap-cal-demo01 \
-  --start "2027-01-16 14:00" \
-  --end "2027-01-16 15:00"
+python -m planner.cli reschedule-event --queue planner-queue.json --id ap-cal-demo01 --start "2027-01-16 14:00" --end "2027-01-16 15:00"
 
 # 提醒改期
-python -m planner.cli reschedule-reminder \
-  --queue planner-queue.json \
-  --id ap-rem-demo01 \
-  --due "2027-01-16 13:30"
+python -m planner.cli reschedule-reminder --queue planner-queue.json --id ap-rem-demo01 --due "2027-01-16 13:30"
 ```
 
 ### 定向删除（`remove`）
@@ -76,7 +137,7 @@ python -m planner.cli reschedule-reminder \
 从活动列表中移除指定 ID，并写入带 `source`、目标容器名和 `id_tag` 的墓碑记录，供 iPhone 快捷指令定向删除：
 
 ```powershell
-# 删除日程（--kind 取 calendar 或 reminder）
+# 删除日程或提醒（--kind 取 calendar 或 reminder）
 python -m planner.cli remove --queue planner-queue.json --kind calendar --id ap-cal-demo01
 python -m planner.cli remove --queue planner-queue.json --kind reminder --id ap-rem-demo01
 ```
@@ -85,7 +146,7 @@ python -m planner.cli remove --queue planner-queue.json --kind reminder --id ap-
 
 ---
 
-## 2. Gist 同步命令（显式网络操作）
+## 3. Gist 同步命令（显式网络操作）
 
 仅 `fetch-gist` 和 `publish-gist` 会访问网络，离线流程不会调用它们。
 
@@ -111,7 +172,7 @@ python -m planner.cli publish-gist ai-apple-planner.json
 
 ---
 
-## 3. 本地离线体验与自动化测试
+## 4. 本地离线体验与自动化测试
 
 ### 离线样例、校验与设备模拟
 
@@ -141,7 +202,7 @@ python -X utf8 -m unittest discover -s tests -v
 
 ---
 
-## 4. Schema v2 协议摘要
+## 5. Schema v2 协议摘要
 
 完整样例见 [examples/protocol-v2.example.json](../examples/protocol-v2.example.json)，顶层字段如下：
 

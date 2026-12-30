@@ -1,125 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="AI Apple Planner 三步工作流架构图：本地 AI 或 CLI 生成队列，推送私有 GitHub Gist，iPhone 快捷指令一键或定时同步到专用 Apple 日历与提醒列表">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="AI Apple Planner 工作原理：三步同步到 iPhone 日历和提醒">
   <defs>
-    <linearGradient id="arch-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8FAFC"/>
-    </linearGradient>
-    <pattern id="arch-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.5"/>
-    </pattern>
-    <filter id="arch-shadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.06"/>
     </filter>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    <marker id="stepArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
     </marker>
-    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
-    </marker>
-    <clipPath id="arch-clip">
-      <rect x="8" y="8" width="1184" height="404" rx="20"/>
-    </clipPath>
-    <style>
-      .zh { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
-      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    </style>
   </defs>
 
-  <!-- Canvas -->
-  <rect x="8" y="8" width="1184" height="404" rx="20" fill="url(#arch-bg)" stroke="#E2E8F0" stroke-width="1.5"/>
-  <g clip-path="url(#arch-clip)">
-    <rect x="8" y="8" width="1184" height="404" fill="url(#arch-dots)"/>
+  <!-- Clean white background card -->
+  <rect x="4" y="4" width="1192" height="352" rx="24" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Top title -->
+  <text x="600" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0f172a">三步搞定：跟 AI 聊天 → 云端小纸条中转 → 写进 iPhone</text>
+
+  <!-- STEP 1 CARD -->
+  <g filter="url(#cardShadow)">
+    <rect x="48" y="76" width="334" height="244" rx="20" fill="#ffffff" stroke="#e0e7ff" stroke-width="1.5"/>
   </g>
-
-  <!-- Header -->
-  <g class="zh">
-    <text x="36" y="48" font-size="20" font-weight="800" fill="#0F172A">极简三步工作流</text>
-    <rect x="780" y="25" width="384" height="30" rx="15" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-    <circle cx="798" cy="40" r="4.5" fill="#2563EB"/>
-    <text x="810" y="44.5" font-size="12" font-weight="600" fill="#1D4ED8">无需 Apple 密码 · 仅同步专用日历与提醒列表</text>
+  <circle cx="88" cy="116" r="18" fill="#4f46e5"/>
+  <text x="88" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#ffffff">1</text>
+  <!-- Chat icon -->
+  <g transform="translate(322, 98)">
+    <rect x="0" y="0" width="38" height="30" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <circle cx="12" cy="15" r="2.2" fill="#4f46e5"/>
+    <circle cx="19" cy="15" r="2.2" fill="#4f46e5"/>
+    <circle cx="26" cy="15" r="2.2" fill="#4f46e5"/>
   </g>
-
-  <!-- STEP 1: Local AI / CLI -->
-  <g class="zh" filter="url(#arch-shadow)">
-    <rect x="36" y="82" width="328" height="264" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
-    <rect x="54" y="100" width="112" height="26" rx="13" fill="#2563EB"/>
-    <text x="110" y="117" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">第 1 步 · 本地生成</text>
-
-    <text x="54" y="156" font-size="17" font-weight="800" fill="#1E3A8A">你与 AI（或本地 CLI）</text>
-    <text x="54" y="179" font-size="12.5" fill="#334155">用自然语言让 AI 调用本地 Python 命令</text>
-
-    <!-- Mini command box -->
-    <rect x="54" y="196" width="292" height="58" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
-    <text x="68" y="218" class="mono" font-size="11.5" font-weight="600" fill="#1D4ED8">add-event / add-reminder</text>
-    <text x="68" y="240" class="mono" font-size="11.5" font-weight="600" fill="#475569">reschedule-* / remove</text>
-
-    <!-- Bullets -->
-    <text x="54" y="280" font-size="12" fill="#1E293B">• 自动生成全局唯一 ID 与版本校验标记</text>
-    <text x="54" y="303" font-size="12" fill="#1E293B">• 离线校验时间格式与 ±366 天事件窗口</text>
-    <text x="54" y="326" font-size="12" fill="#1E293B">• 仅修改指定队列文件，默认完全离线</text>
-  </g>
+  <text x="72" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0f172a">像平时一样跟 AI 说话</text>
+  <text x="72" y="206" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#475569">• 不用自己一条条手动抄日程</text>
+  <text x="72" y="234" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#475569">• AI 帮你整理好时间与提醒</text>
+  <rect x="72" y="264" width="136" height="30" rx="15" fill="#eef2ff"/>
+  <text x="140" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#4338ca">说大白话就行</text>
 
   <!-- ARROW 1 -> 2 -->
-  <g>
-    <line x1="364" y1="214" x2="430" y2="214" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
-    <rect x="366" y="182" width="68" height="22" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
-    <text x="400" y="197" class="mono" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">publish</text>
+  <line x1="392" y1="198" x2="424" y2="198" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#stepArrow)"/>
+
+  <!-- STEP 2 CARD -->
+  <g filter="url(#cardShadow)">
+    <rect x="433" y="76" width="334" height="244" rx="20" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
   </g>
-
-  <!-- STEP 2: Private GitHub Gist -->
-  <g class="zh" filter="url(#arch-shadow)">
-    <rect x="436" y="82" width="328" height="264" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
-    <rect x="454" y="100" width="112" height="26" rx="13" fill="#D97706"/>
-    <text x="510" y="117" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">第 2 步 · 私有中转</text>
-
-    <text x="454" y="156" font-size="17" font-weight="800" fill="#92400E">你的私有 GitHub Gist</text>
-    <text x="454" y="179" font-size="12.5" fill="#451A03">单一 JSON 文件作为跨端轻量同步信箱</text>
-
-    <!-- Mini file box -->
-    <rect x="454" y="196" width="292" height="58" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2"/>
-    <rect x="466" y="210" width="182" height="28" rx="6" fill="#FEF3C7"/>
-    <text x="557" y="228" class="mono" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">ai-apple-planner.json</text>
-    <rect x="658" y="210" width="76" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
-    <text x="696" y="228" class="mono" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">schema v2</text>
-
-    <!-- Bullets -->
-    <text x="454" y="280" font-size="12" fill="#451A03">• 仅显式执行 publish-gist 时推送更新</text>
-    <text x="454" y="303" font-size="12" fill="#451A03">• 凭据由 gh CLI / GH_TOKEN 托管，不落盘</text>
-    <text x="454" y="326" font-size="12" fill="#451A03">• Raw 直链不含 commit hash，永久指向最新</text>
+  <circle cx="473" cy="116" r="18" fill="#0284c7"/>
+  <text x="473" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#ffffff">2</text>
+  <!-- Cloud icon -->
+  <g transform="translate(705, 96)">
+    <path d="M10 30h26a9 9 0 0 0 1.5-17.8A13 13 0 0 0 13 9a10.5 10.5 0 0 0-3 21z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
   </g>
+  <text x="457" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0f172a">存到你的私人云端小纸条</text>
+  <text x="457" y="206" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#475569">• 借用免费的 GitHub 私人页面中转</text>
+  <text x="457" y="234" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#475569">• 不用交出 Apple 密码、零订阅费</text>
+  <rect x="457" y="264" width="152" height="30" rx="15" fill="#e0f2fe"/>
+  <text x="533" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#0369a1">只有你自己能修改</text>
 
   <!-- ARROW 2 -> 3 -->
-  <g>
-    <line x1="764" y1="214" x2="830" y2="214" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
-    <rect x="766" y="182" width="68" height="22" rx="6" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
-    <text x="800" y="197" class="mono" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">HTTPS</text>
+  <line x1="777" y1="198" x2="809" y2="198" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#stepArrow)"/>
+
+  <!-- STEP 3 CARD -->
+  <g filter="url(#cardShadow)">
+    <rect x="818" y="76" width="334" height="244" rx="20" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
   </g>
-
-  <!-- STEP 3: iPhone Shortcuts -> Dedicated Apple Containers -->
-  <g class="zh" filter="url(#arch-shadow)">
-    <rect x="836" y="82" width="328" height="264" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-    <rect x="854" y="100" width="122" height="26" rx="13" fill="#059669"/>
-    <text x="915" y="117" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">第 3 步 · iPhone 同步</text>
-
-    <text x="854" y="156" font-size="17" font-weight="800" fill="#065F46">Apple 快捷指令一键/定时</text>
-    <text x="854" y="179" font-size="12.5" fill="#064E3B">拉取最新队列并安全写入专用日历与提醒</text>
-
-    <!-- Mini container chips -->
-    <rect x="854" y="196" width="292" height="58" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
-    <rect x="866" y="210" width="130" height="28" rx="6" fill="#FFF1F2" stroke="#FECDD3"/>
-    <text x="931" y="228" font-size="11" font-weight="700" fill="#BE123C" text-anchor="middle">Planner Calendar</text>
-    <rect x="1004" y="210" width="130" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
-    <text x="1069" y="228" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">Planner Reminders</text>
-
-    <!-- Bullets -->
-    <text x="854" y="280" font-size="12" fill="#064E3B">• 按完整 ID 标记防重复，重跑自动跳过</text>
-    <text x="854" y="303" font-size="12" fill="#064E3B">• 改期保留 ID 并写后复核，支持定向删除</text>
-    <text x="854" y="326" font-size="12" fill="#064E3B">• 严格隔离专用容器，不碰其他日常列表</text>
+  <circle cx="858" cy="116" r="18" fill="#059669"/>
+  <text x="858" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#ffffff">3</text>
+  <!-- Phone icon -->
+  <g transform="translate(1098, 94)">
+    <rect x="0" y="0" width="26" height="38" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <line x1="9" y1="5" x2="17" y2="5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="5" y="12" width="16" height="7" rx="2" fill="#ef4444" opacity="0.85"/>
+    <rect x="5" y="22" width="16" height="7" rx="2" fill="#3b82f6" opacity="0.85"/>
   </g>
-
-  <!-- Footer Bar -->
-  <g class="zh">
-    <rect x="36" y="366" width="1128" height="32" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="600" y="386.5" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">安全提示：Secret Gist 链接持有者可读，请勿存放敏感隐私；iPhone 端可配合「快捷指令 → 自动化」实现定时无感同步。</text>
-  </g>
+  <text x="842" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0f172a">手机一键或定时写进原生 App</text>
+  <text x="842" y="206" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#475569">• 苹果「快捷指令」只写进专用列表</text>
+  <text x="842" y="234" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#475569">• 不重复、能改时间、也能删</text>
+  <rect x="842" y="264" width="168" height="30" rx="15" fill="#ecfdf5"/>
+  <text x="926" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#047857">不碰你原来的其他日程</text>
 </svg>
