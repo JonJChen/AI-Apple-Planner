@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="AI Apple Planner Three-Step Workflow Architecture: Local AI or CLI generates queue, pushes to private GitHub Gist, iPhone Shortcut syncs to dedicated Apple Calendar and Reminders">
+  <defs>
+    <linearGradient id="arch-bg-en" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <pattern id="arch-dots-en" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.5"/>
+    </pattern>
+    <filter id="arch-shadow-en" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-blue-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <clipPath id="arch-clip-en">
+      <rect x="8" y="8" width="1184" height="404" rx="20"/>
+    </clipPath>
+    <style>
+      .en { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="8" y="8" width="1184" height="404" rx="20" fill="url(#arch-bg-en)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g clip-path="url(#arch-clip-en)">
+    <rect x="8" y="8" width="1184" height="404" fill="url(#arch-dots-en)"/>
+  </g>
+
+  <!-- Header -->
+  <g class="en">
+    <text x="36" y="48" font-size="20" font-weight="800" fill="#0F172A">Three-Step Sync Architecture</text>
+    <rect x="742" y="25" width="422" height="30" rx="15" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <circle cx="760" cy="40" r="4.5" fill="#2563EB"/>
+    <text x="772" y="44" font-size="11.5" font-weight="600" fill="#1D4ED8">No Apple ID Password · Dedicated Calendar &amp; Reminders Only</text>
+  </g>
+
+  <!-- STEP 1: Local AI / CLI -->
+  <g class="en" filter="url(#arch-shadow-en)">
+    <rect x="36" y="82" width="328" height="264" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <rect x="54" y="100" width="118" height="26" rx="13" fill="#2563EB"/>
+    <text x="113" y="117" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step 1 · Generate</text>
+
+    <text x="54" y="156" font-size="16.5" font-weight="800" fill="#1E3A8A">AI Agent or Local CLI</text>
+    <text x="54" y="179" font-size="12" fill="#334155">Write events &amp; reminders via Python CLI</text>
+
+    <rect x="54" y="196" width="292" height="58" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <text x="68" y="218" class="mono" font-size="11.5" font-weight="600" fill="#1D4ED8">add-event / add-reminder</text>
+    <text x="68" y="240" class="mono" font-size="11.5" font-weight="600" fill="#475569">reschedule-* / remove</text>
+
+    <text x="54" y="280" font-size="11.5" fill="#1E293B">• Auto-generates unique ID &amp; version tags</text>
+    <text x="54" y="303" font-size="11.5" fill="#1E293B">• Validates dates &amp; ±366-day window offline</text>
+    <text x="54" y="326" font-size="11.5" fill="#1E293B">• Writes only the explicit local queue file</text>
+  </g>
+
+  <!-- ARROW 1 -> 2 -->
+  <g>
+    <line x1="364" y1="214" x2="430" y2="214" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue-en)"/>
+    <rect x="366" y="182" width="68" height="22" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="400" y="197" class="mono" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">publish</text>
+  </g>
+
+  <!-- STEP 2: Private GitHub Gist -->
+  <g class="en" filter="url(#arch-shadow-en)">
+    <rect x="436" y="82" width="328" height="264" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+    <rect x="454" y="100" width="118" height="26" rx="13" fill="#D97706"/>
+    <text x="513" y="117" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step 2 · Relay</text>
+
+    <text x="454" y="156" font-size="16.5" font-weight="800" fill="#92400E">Private GitHub Gist</text>
+    <text x="454" y="179" font-size="12" fill="#451A03">One JSON file as your lightweight mailbox</text>
+
+    <rect x="454" y="196" width="292" height="58" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2"/>
+    <rect x="466" y="210" width="182" height="28" rx="6" fill="#FEF3C7"/>
+    <text x="557" y="228" class="mono" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">ai-apple-planner.json</text>
+    <rect x="658" y="210" width="76" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="696" y="228" class="mono" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">schema v2</text>
+
+    <text x="454" y="280" font-size="11.5" fill="#451A03">• Uploads only on explicit publish-gist</text>
+    <text x="454" y="303" font-size="11.5" fill="#451A03">• Auth via gh CLI or GH_TOKEN (no config)</text>
+    <text x="454" y="326" font-size="11.5" fill="#451A03">• Stable raw URL without commit hash</text>
+  </g>
+
+  <!-- ARROW 2 -> 3 -->
+  <g>
+    <line x1="764" y1="214" x2="830" y2="214" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald-en)"/>
+    <rect x="766" y="182" width="68" height="22" rx="6" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="800" y="197" class="mono" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">HTTPS</text>
+  </g>
+
+  <!-- STEP 3: iPhone Shortcuts -->
+  <g class="en" filter="url(#arch-shadow-en)">
+    <rect x="836" y="82" width="328" height="264" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <rect x="854" y="100" width="126" height="26" rx="13" fill="#059669"/>
+    <text x="917" y="117" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step 3 · iPhone Sync</text>
+
+    <text x="854" y="156" font-size="16.5" font-weight="800" fill="#065F46">Apple Shortcut Sync</text>
+    <text x="854" y="179" font-size="12" fill="#064E3B">1-tap or scheduled sync to dedicated lists</text>
+
+    <rect x="854" y="196" width="292" height="58" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+    <rect x="866" y="210" width="130" height="28" rx="6" fill="#FFF1F2" stroke="#FECDD3"/>
+    <text x="931" y="228" font-size="10.5" font-weight="700" fill="#BE123C" text-anchor="middle">Planner Calendar</text>
+    <rect x="1004" y="210" width="130" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="1069" y="228" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Planner Reminders</text>
+
+    <text x="854" y="280" font-size="11.5" fill="#064E3B">• Deduplicates by full ID tag on reruns</text>
+    <text x="854" y="303" font-size="11.5" fill="#064E3B">• Safe reschedule &amp; targeted tombstone delete</text>
+    <text x="854" y="326" font-size="11.5" fill="#064E3B">• Never touches your other everyday lists</text>
+  </g>
+
+  <!-- Footer Bar -->
+  <g class="en">
+    <rect x="36" y="366" width="1128" height="32" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="600" y="386.5" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">Note: Anyone with a Secret Gist URL can read it—avoid sensitive data. Pair with iPhone Shortcuts Automation for scheduled hands-free sync.</text>
+  </g>
+</svg>

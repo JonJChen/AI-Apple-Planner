@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="AI Apple Planner Hero Banner: Sync local AI agents and CLI tasks to Apple Calendar and Reminders with no Apple ID password, zero third-party dependencies, and isolated containers">
+  <defs>
+    <linearGradient id="bg-grad-en" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <radialGradient id="glow-blue-en" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald-en" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dot-grid-en" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <filter id="card-shadow-en" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="soft-shadow-en" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <clipPath id="canvas-clip-en">
+      <rect x="8" y="8" width="1184" height="364" rx="20"/>
+    </clipPath>
+    <style>
+      .en-sans { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Light-friendly outer card -->
+  <rect x="8" y="8" width="1184" height="364" rx="20" fill="url(#bg-grad-en)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g clip-path="url(#canvas-clip-en)">
+    <rect x="8" y="8" width="1184" height="364" fill="url(#dot-grid-en)"/>
+    <circle cx="760" cy="190" r="190" fill="url(#glow-blue-en)"/>
+    <circle cx="1040" cy="190" r="170" fill="url(#glow-emerald-en)"/>
+    <line x1="572" y1="36" x2="572" y2="344" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 6"/>
+  </g>
+
+  <!-- LEFT COLUMN: Brand Identity & Key Badges -->
+  <g class="en-sans">
+    <!-- Version pill -->
+    <rect x="48" y="44" width="248" height="30" rx="15" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <circle cx="66" cy="59" r="4.5" fill="#2563EB"/>
+    <text x="79" y="63.5" font-size="12.5" font-weight="600" fill="#1D4ED8">v0.1.1 · Open Apple Sync Tool</text>
+
+    <!-- Brand Title -->
+    <text x="48" y="124" font-size="42" font-weight="800" fill="#0F172A" letter-spacing="-0.8">AI Apple Planner</text>
+
+    <!-- Subtitle -->
+    <text x="48" y="160" font-size="16" font-weight="600" fill="#334155">Sync local AI agents &amp; CLI schedules to Apple Calendar</text>
+    <text x="48" y="184" font-size="16" font-weight="600" fill="#334155">and Reminders — with zero Apple ID passwords shared.</text>
+    <text x="48" y="210" font-size="13.5" font-weight="400" fill="#64748B">Zero third-party deps · Private Gist relay · Dedicated containers</text>
+
+    <!-- 3 Capsule Pills -->
+    <g transform="translate(48, 238)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="154" height="36" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#soft-shadow-en)"/>
+      <circle cx="18" cy="18" r="4.5" fill="#2563EB"/>
+      <text x="30" y="22.5" font-size="12.5" font-weight="600" fill="#1E293B">Zero Dependencies</text>
+
+      <!-- Pill 2 -->
+      <rect x="164" y="0" width="150" height="36" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#soft-shadow-en)"/>
+      <circle cx="182" cy="18" r="4.5" fill="#D97706"/>
+      <text x="194" y="22.5" font-size="12.5" font-weight="600" fill="#1E293B">Private Gist Sync</text>
+
+      <!-- Pill 3 -->
+      <rect x="324" y="0" width="162" height="36" rx="18" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2" filter="url(#soft-shadow-en)"/>
+      <circle cx="342" cy="18" r="4.5" fill="#059669"/>
+      <text x="354" y="22.5" font-size="12.5" font-weight="600" fill="#065F46">Isolated Containers</text>
+    </g>
+
+    <!-- Bottom Meta Line -->
+    <text x="48" y="322" font-size="12" font-weight="500" fill="#64748B">MIT License  ·  Python 3.10+  ·  Apple Shortcuts  ·  Orca / Claude Code / Codex</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Local AI/CLI -> Private Gist -> Apple Calendar & Reminders -->
+  <g>
+    <!-- Connecting lines -->
+    <line x1="774" y1="190" x2="824" y2="190" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 4"/>
+    <polygon points="822,185 832,190 822,195" fill="#2563EB"/>
+
+    <line x1="922" y1="190" x2="964" y2="190" stroke="#059669" stroke-width="2.2"/>
+    <polygon points="962,185 972,190 962,195" fill="#059669"/>
+
+    <!-- CARD 1: Local AI / CLI Terminal -->
+    <g transform="translate(600, 108)" filter="url(#card-shadow-en)">
+      <rect x="0" y="0" width="174" height="164" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="0" y="0" width="174" height="28" rx="14" fill="#0F172A"/>
+      <rect x="0" y="14" width="174" height="14" fill="#0F172A"/>
+      <circle cx="14" cy="14" r="3.2" fill="#EF4444"/>
+      <circle cx="25" cy="14" r="3.2" fill="#F59E0B"/>
+      <circle cx="36" cy="14" r="3.2" fill="#10B981"/>
+      <text x="50" y="18" class="mono" font-size="10" fill="#CBD5E1">planner.cli</text>
+
+      <text x="14" y="52" class="mono" font-size="10.5" font-weight="600" fill="#2563EB">$ add-event</text>
+      <rect x="14" y="60" width="118" height="5" rx="2.5" fill="#E2E8F0"/>
+      <text x="14" y="84" class="mono" font-size="10.5" font-weight="600" fill="#D97706">$ add-reminder</text>
+      <rect x="14" y="92" width="102" height="5" rx="2.5" fill="#E2E8F0"/>
+      <text x="14" y="116" class="mono" font-size="10.5" font-weight="600" fill="#059669">$ publish-gist</text>
+
+      <rect x="12" y="130" width="150" height="22" rx="6" fill="#EFF6FF"/>
+      <text x="87" y="145" class="en-sans" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Local AI / CLI Queue</text>
+    </g>
+
+    <!-- CENTER NODE: Private GitHub Gist Shield -->
+    <g transform="translate(877, 190)" filter="url(#soft-shadow-en)">
+      <rect x="-45" y="-50" width="90" height="100" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+      <rect x="-13" y="-22" width="26" height="20" rx="5" fill="#D97706"/>
+      <path d="M -7,-22 L -7,-29 C -7,-34 7,-34 7,-29 L 7,-22" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="0" cy="-12" r="2.5" fill="#FFFFFF"/>
+
+      <text x="0" y="16" class="en-sans" font-size="11" font-weight="700" fill="#92400E" text-anchor="middle">Secret Gist</text>
+      <text x="0" y="34" class="mono" font-size="9.5" font-weight="600" fill="#B45309" text-anchor="middle">schema v2</text>
+    </g>
+
+    <!-- CARD 2: Apple Calendar & Reminders Isolated Mockup -->
+    <g transform="translate(972, 68)" filter="url(#card-shadow-en)">
+      <rect x="0" y="0" width="188" height="244" rx="20" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+      <rect x="72" y="10" width="44" height="4" rx="2" fill="#CBD5E1"/>
+
+      <!-- Apple Calendar Mini Card -->
+      <g transform="translate(14, 24)">
+        <rect x="0" y="0" width="160" height="86" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.2"/>
+        <rect x="0" y="0" width="160" height="24" rx="12" fill="#E11D48"/>
+        <rect x="0" y="12" width="160" height="12" fill="#E11D48"/>
+        <text x="12" y="16" class="en-sans" font-size="10" font-weight="700" fill="#FFFFFF">Dedicated Calendar</text>
+        <text x="12" y="45" class="en-sans" font-size="11" font-weight="700" fill="#0F172A">Weekly Sync · 14:00</text>
+        <rect x="12" y="55" width="102" height="18" rx="5" fill="#FFFFFF" stroke="#FECDD3"/>
+        <text x="63" y="67.5" class="mono" font-size="8.8" font-weight="600" fill="#BE123C" text-anchor="middle">[gg-id] Dedupe</text>
+        <circle cx="140" cy="64" r="9" fill="#059669"/>
+        <path d="M 136,64 L 139,67 L 145,61" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Apple Reminders Mini Card -->
+      <g transform="translate(14, 122)">
+        <rect x="0" y="0" width="160" height="82" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+        <rect x="0" y="0" width="160" height="24" rx="12" fill="#2563EB"/>
+        <rect x="0" y="12" width="160" height="12" fill="#2563EB"/>
+        <text x="12" y="16" class="en-sans" font-size="10" font-weight="700" fill="#FFFFFF">Dedicated Reminders</text>
+        <circle cx="18" cy="44" r="5" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="30" y="48" class="en-sans" font-size="11" font-weight="700" fill="#0F172A">Prep Notes · 13:30</text>
+        <rect x="12" y="56" width="136" height="16" rx="5" fill="#FFFFFF" stroke="#BFDBFE"/>
+        <text x="80" y="67" class="en-sans" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">Safe Reschedule &amp; Delete</text>
+      </g>
+
+      <text x="94" y="226" class="en-sans" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">1-Tap or Automated Sync</text>
+    </g>
+  </g>
+</svg>
